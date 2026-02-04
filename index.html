@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lust Mord | Портфолио</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2d0b42 0%, #1a0630 50%, #0d0419 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Конфетти и снежинки */
+        .snowflake, .confetti {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .confetti {
+            width: 10px;
+            height: 10px;
+        }
+
+        .confetti:nth-child(3n) { background: #ff5e9c; }
+        .confetti:nth-child(3n+1) { background: #8b5cf6; }
+        .confetti:nth-child(3n+2) { background: #10b981; }
+
+        /* Главный контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Навигационная панель */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 15px 30px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid #8b5cf6;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #8b5cf6, #ff5e9c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d0b42;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a:hover {
+            background: #8b5cf6;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+        }
+
+        /* Основной контент */
+        .main-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #8b5cf6, #ff5e9c, #10b981);
+        }
+
+        h1 {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ff5e9c, #8b5cf6, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: #d1d5db;
+        }
+
+        /* Карточки */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #8b5cf6;
+            box-shadow: 0 15px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ff5e9c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            font-size: 28px;
+        }
+
+        .card p {
+            color: #d1d5db;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #8b5cf6, #ff5e9c);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        /* Модальное окно при входе */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 4, 25, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #2d0b42 0%, #1a0630 100%);
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            border: 3px solid #8b5cf6;
+            box-shadow: 0 20px 50px rgba(139, 92, 246, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .modal h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #ff5e9c;
+        }
+
+        .modal p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #d1d5db;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .modal-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .modal-btn-yes {
+            background: linear-gradient(45deg, #10b981, #8b5cf6);
+            color: white;
+        }
+
+        .modal-btn-no {
+            background: linear-gradient(45deg, #ef4444, #f59e0b);
+            color: white;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #9ca3af;
+            font-size: 14px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Конфетти и снежинки -->
+    <div id="confetti-container"></div>
+    
+    <!-- Модальное окно при входе -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h2><i class="fas fa-exclamation-triangle"></i> ВНИМАНИЕ!</h2>
+            <p>ВЫ ТОЧНО ХОТИТЕ УВИДЕТЬ ПОРТФОЛИО <span style="color:#ff5e9c; font-weight:bold;">LUST MORD</span>?</p>
+            <p><small>Содержимое может быть не предназначено для слабонервных и неподготовленных лиц.</small></p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-yes" id="btnYes">
+                    <i class="fas fa-check-circle"></i> Да, войти
+                </button>
+                <button class="modal-btn modal-btn-no" id="btnNo">
+                    <i class="fas fa-times-circle"></i> Нет, выйти
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Основное содержимое (скрыто до подтверждения) -->
+    <div class="container" id="mainContent" style="display: none;">
+        <!-- Навигационная панель -->
+        <nav>
+            <div class="logo">
+                <i class="fas fa-moon"></i> Lust Mord Portal
+            </div>
+            <div class="nav-links">
+                <a href="#about"><i class="fas fa-user-secret"></i> Информация обо мне</a>
+                <a href="https://t.me/osintgt" target="_blank"><i class="fas fa-external-link-alt"></i> Переходник</a>
+            </div>
+        </nav>
+        
+        <!-- Основной контент -->
+        <div class="main-content">
+            <h1>ПОРТФОЛИО LUST MORD</h1>
+            <p class="subtitle">Тёмное искусство цифровой эстетики и нестандартных решений</p>
+            
+            <div class="cards">
+                <div class="card">
+                    <h3><i class="fas fa-user-ninja"></i> Создатель</h3>
+                    <p>Творческий псевдоним загадочного разработчика, специализирующегося на нетривиальных цифровых решениях и эстетике тёмной тематики.</p>
+                    <a href="https://t.me/n3tcr" target="_blank" class="btn">
+                        <i class="fab fa-telegram"></i> @n3tcr.t.me
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-project-diagram"></i> Проект</h3>
+                    <p>Erebus Channel — канал, посвящённый глубокому анализу, исследованию цифровых пространств и нестандартным подходам к решению сложных задач.</p>
+                    <a href="https://t.me/hackerebus" target="_blank" class="btn">
+                        <i class="fab fa-telegram"></i> @hackerebus.t.me
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-link"></i> Основной переходник</h3>
+                    <p>Основной ресурс для связи, обмена информацией и доступа к дополнительным материалам и ресурсам сообщества.</p>
+                    <a href="https://t.me/osintgt" target="_blank" class="btn">
+                        <i class="fas fa-external-link-alt"></i> @osintgt.t.me
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Обновленная информация обо мне -->
+            <div id="about" style="margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <h2 style="color: #8b5cf6; margin-bottom: 20px;">
+                    <i class="fas fa-user-secret"></i> INFORMATION
+                </h2>
+                
+                <div style="background: rgba(0,0,0,0.3); padding: 25px; border-radius: 15px; border-left: 4px solid #ff5e9c; margin-bottom: 25px;">
+                    <h3 style="color: #10b981; margin-bottom: 10px; font-size: 28px;">
+                        DIGITAL SHADOW WALKER — LUST MORD
+                    </h3>
+                    <p style="font-size: 20px; color: #8b5cf6; margin-bottom: 20px;">
+                        <i class="fab fa-telegram"></i> Контакты: <a href="https://t.me/n3tcr" target="_blank" style="color: #ff5e9c; text-decoration: none;">@n3tcr</a>
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 25px; padding: 20px; background: rgba(139, 92, 246, 0.1); border-radius: 12px;">
+                    <p style="font-size: 18px; line-height: 1.7; margin-bottom: 20px;">
+                        <i class="fas fa-ghost" style="color: #8b5cf6; margin-right: 10px;"></i>
+                        Lust Mord не ищет информацию — он восстанавливает цифровые скелеты, которые интернет пытается похоронить. Его код — это заклинания, вызывающие истину из пустоты. Его хакинг — хирургическое вскрытие систем для понимания их души и слабостей.
+                    </p>
+                    
+                    <p style="font-size: 18px; line-height: 1.7; margin-bottom: 20px; font-style: italic; color: #d1d5db; padding-left: 20px; border-left: 3px solid #ff5e9c;">
+                        <i class="fas fa-quote-left" style="color: #ff5e9c; margin-right: 10px;"></i>
+                        "Мой лучший инструмент — не скрипт, а терпение. Правда всегда оставляет следы — нужно лишь знать, где искать пыль на серверах времени."
+                    </p>
+                    
+                    <p style="font-size: 18px; line-height: 1.7; margin-bottom: 20px;">
+                        <i class="fas fa-code" style="color: #8b5cf6; margin-right: 10px;"></i>
+                        Я не говорю о уязвимости, я их нахожу. Я не мечтаю о данных, я их добываю. Мой язык - python, bash и тишина. Мое оружие - логика, терпение и холодный расчет.
+                    </p>
+                    
+                    <p style="font-size: 18px; line-height: 1.7; margin-bottom: 20px;">
+                        <i class="fas fa-home" style="color: #8b5cf6; margin-right: 10px;"></i>
+                        Я чувствую себя как дома, лишь в тени даркнета, в шуме открытых баз, в молчании заброшенных серверов. Я не веду войну, я веду расследование. Я не герой, я невидимый архивариус цифрового хаоса.
+                    </p>
+                    
+                    <p style="font-size: 18px; line-height: 1.7; margin-bottom: 20px;">
+                        <i class="fas fa-bullseye" style="color: #8b5cf6; margin-right: 10px;"></i>
+                        Моя цель не заключается в изменении этого мира, моя цель — его понять. Я не хочу рушить системы, я хочу узнавать о их секретах. Я не пытаюсь стать легендой, я лишь хочу оставить за собой цифровые артефакты своих работ.
+                    </p>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                        <p style="font-size: 18px; line-height: 1.7; font-style: italic; text-align: center; color: #d1d5db;">
+                            <i class="fas fa-quote-left" style="color: #10b981; margin-right: 10px;"></i>
+                            В сетях шума я ищу тишину. В океане данных — каплю истины. Я не взламываю — я спрашиваю. И системы отвечают мне, потому что знают: я пришёл не разрушать, а понять.
+                            <i class="fas fa-quote-right" style="color: #10b981; margin-left: 10px;"></i>
+                        </p>
+                        <p style="text-align: center; color: #8b5cf6; margin-top: 10px; font-weight: bold;">
+                            — Lust Mord (<a href="https://t.me/n3tcr" target="_blank" style="color: #ff5e9c; text-decoration: none;">@n3tcr</a>)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Lust Mord Portfolio. Все права на контент принадлежат их создателям.</p>
+            <p>Этот сайт является художественным проектом и не предназначен для распространения запрещённых материалов.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Создание конфетти и снежинок
+        function createParticles() {
+            const container = document.getElementById('confetti-container');
+            const particleTypes = ['snowflake', 'confetti'];
+            
+            for (let i = 0; i < 100; i++) {
+                const particle = document.createElement('div');
+                const type = particleTypes[Math.floor(Math.random() * particleTypes.length)];
+                particle.className = type;
+                
+                // Случайная позиция
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                
+                // Случайный размер
+                const size = type === 'snowflake' 
+                    ? Math.random() * 4 + 3 
+                    : Math.random() * 8 + 5;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Случайная анимация
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                
+                particle.style.animation = `fall ${duration}s linear ${delay}s infinite`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Анимация падения для частиц
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                0% {
+                    transform: translateY(-100px) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Обработка модального окна
+        document.getElementById('btnYes').addEventListener('click', function() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.body.style.overflow = 'auto';
+            
+            // Запускаем конфетти при входе
+            createParticles();
+        });
+        
+        document.getElementById('btnNo').addEventListener('click', function() {
+            // Показываем сообщение перед закрытием
+            const modal = document.querySelector('.modal');
+            modal.innerHTML = `
+                <h2><i class="fas fa-door-closed"></i> Выход</h2>
+                <p>Вы покидаете портфолио Lust Mord.</p>
+                <p><small>Надеемся увидеть вас снова!</small></p>
+                <p id="countdown">Перенаправление через 3 секунды...</p>
+            `;
+            
+            // Перенаправление через 3 секунды
+            let count = 3;
+            const countdownElement = document.getElementById('countdown');
+            const countdownInterval = setInterval(() => {
+                count--;
+                countdownElement.textContent = `Перенаправление через ${count} секунды...`;
+                
+                if (count <= 0) {
+                    clearInterval(countdownInterval);
+                    // Закрываем окно (в реальном сценарии можно перенаправить на другую страницу)
+                    window.close();
+                    
+                    // Если окно не закрывается (браузер блокирует), показываем сообщение
+                    setTimeout(() => {
+                        modal.innerHTML = `
+                            <h2><i class="fas fa-info-circle"></i> Информация</h2>
+                            <p>Окно не было закрыто автоматически.</p>
+                            <p>Пожалуйста, закройте вкладку вручную.</p>
+                            <button class="btn modal-btn-yes" onclick="window.location.href='https://google.com'">
+                                <i class="fas fa-external-link-alt"></i> Перейти на Google
+                            </button>
+                        `;
+                    }, 1000);
+                }
+            }, 1000);
+        });
+        
+        // Предотвращаем закрытие модального окна по клику на оверлей
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                // Можно добавить эффект "тряски" модального окна
+                const modal = document.querySelector('.modal');
+                modal.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    modal.style.animation = '';
+                }, 500);
+            }
+        });
+        
+        // Анимация тряски
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% {transform: translateX(0);}
+                10%, 30%, 50%, 70%, 90% {transform: translateX(-5px);}
+                20%, 40%, 60%, 80% {transform: translateX(5px);}
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+        
+        // Небольшие частицы при загрузке
+        window.addEventListener('load', function() {
+            createParticles();
+        });
+    </script>
+</body>
+</html>
